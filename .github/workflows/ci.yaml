@@ -1,0 +1,36 @@
+
+name: ANA680 Model Testing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-model:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Test deployed model
+        run: python -m pytest -q
+
+      - name: Retrain XGBoost model
+        run: python train_model.py
+
+      - name: Verify retrained model
+        run: python -m pytest -q
