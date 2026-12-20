@@ -1,0 +1,23 @@
+{
+  "algorithm": "XGBoost",
+  "records_raw": 699,
+  "records_complete": 683,
+  "training_records": 512,
+  "test_records": 171,
+  "random_state": 42,
+  "accuracy": 0.9707602339181286,
+  "confusion_matrix": [
+    [
+      106,
+      5
+    ],
+    [
+      0,
+      60
+    ]
+  ],
+  "label_order": [
+    "Benign (2)",
+    "Malignant (4)"
+  ]
+}

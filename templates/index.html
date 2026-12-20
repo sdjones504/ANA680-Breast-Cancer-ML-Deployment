@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breast Cancer Classification | ANA 680</title>
+<style>
+:root{color-scheme:light;--navy:#183452;--teal:#007f85;--ink:#193047;--muted:#526a7c;--line:#d6e0e8}
+*{box-sizing:border-box}body{margin:0;background:#f0f5f8;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:22px 6vw}header p{margin:0;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+main{max-width:900px;margin:36px auto;padding:0 18px}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2;margin:0 0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px);box-shadow:0 8px 25px #1834520c}
+.intro{color:var(--muted);margin:0 0 26px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:17px}
+label{display:block;font-size:.86rem;font-weight:650;margin-bottom:5px}input{width:100%;border:1px solid #a9bdcb;border-radius:8px;padding:10px;font:inherit;background:white;color:var(--ink)}
+input:focus{outline:3px solid #9ad7d7;border-color:var(--teal)}button{background:var(--teal);color:#fff;border:0;padding:12px 24px;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}button:hover{background:#00686d}
+.actions{display:flex;align-items:center;gap:18px;margin-top:24px}a{color:var(--teal)}.result,.error{padding:16px;border-radius:8px;margin:20px 0}.result{background:#e2f4f5;border-left:4px solid var(--teal)}.error{background:#fff0ec;border-left:4px solid #ae422a}.notice{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:18px}footer{text-align:center;color:var(--muted);font-size:.84rem;margin:24px 0}
+</style>
+</head>
+<body>
+<header><p>National University · ANA 680 · Machine Learning Operations</p></header>
+<main>
+<section class="panel">
+<h1>Breast Cancer Classification</h1>
+<p class="intro">XGBoost demonstration using nine features from the Wisconsin Breast Cancer dataset. Enter a whole number from 1 to 10 for each feature.</p>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+{% if result %}<div class="result" role="status"><strong>Model output: {{ result }}</strong><br>Educational classification only; not a medical diagnosis.</div>{% endif %}
+<form method="post">
+<div class="grid">
+{% for feature in features %}
+<div><label for="{{ feature }}">{{ feature.replace("_", " ") }}</label>
+<input type="number" id="{{ feature }}" name="{{ feature }}" min="1" max="10" step="1" required value="{{ values.get(feature, '') }}"></div>
+{% endfor %}
+</div>
+<div class="actions"><button type="submit">Run classification</button><a href="/">Clear form</a></div>
+</form>
+<p class="notice">Course demonstration only. Do not enter identifiable patient data or use this output to make health decisions. The historical dataset does not establish clinical validity.</p>
+</section>
+<footer>Shawn D. Jones · Week 2 · Flask / XGBoost</footer>
+</main>
+</body></html>
